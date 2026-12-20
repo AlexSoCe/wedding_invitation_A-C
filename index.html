@@ -396,6 +396,7 @@
 
   .palette-row {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 10px;
     margin: 28px 0 16px;
@@ -429,34 +430,6 @@
   .rsvp-section .section-label { color: var(--gold-light); }
   .rsvp-section .section-title { color: var(--ivory); }
   .rsvp-section .section-body { color: rgba(249,245,238,0.65); }
-
-  .rsvp-deadline {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    color: var(--gold-light);
-    margin: 20px 0 32px;
-    text-transform: uppercase;
-  }
-
-  .btn-rsvp {
-    display: inline-block;
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 11px;
-    font-weight: 300;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--text-dark);
-    background: var(--gold-light);
-    border: none;
-    padding: 16px 40px;
-    border-radius: 2px;
-    cursor: pointer;
-    text-decoration: none;
-    transition: background 0.3s ease;
-  }
-
-  .btn-rsvp:hover { background: var(--gold); color: var(--white); }
 
   /* FOOTER */
   .footer {
@@ -592,12 +565,10 @@
     opacity: 0.6;
   }
 
-  .photo-placeholder-text {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 10px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--text-light);
+  .photo-placeholder-photo {
+    height: 100%;
+    width: auto;
+    opacity: 0.8;
   }
 
   .frame-corner {
@@ -714,10 +685,6 @@
   <video id="intro-video" src="media/carta.mp4" playsinline webkit-playsinline muted preload="auto"></video>
 </div>
 
-<!-- DATA -->
-<!-- Wedding date -->
-<!-- Place -->
-
 <!-- LANGUAGE TOGGLE -->
 <div class="lang-toggle-wrap">
   <div class="lang-toggle">
@@ -754,8 +721,8 @@
       Claries
     </h1>
     <div class="divider-gold"></div>
-    <p class="hero-date" data-es="15 · Noviembre · 2025" data-en="15 · November · 2025" data-ceb="15 · Nobyembre · 2025">15 · November · 2025</p>  <!-- Wedding date -->
-    <p class="hero-sub" data-es="El día más especial de nuestras vidas" data-en="The most special day of our lives" data-ceb="Ang labing espesyal nga adlaw sa among kinabuhi">The most special day of our lives</p>
+    <p class="hero-date" data-es="28 · Enero · 2027" data-en="28 · January · 2027" data-ceb="28 · Enero · 2027">28 · January · 2027</p>  <!-- Banquet date -->
+    <p class="hero-sub" data-es="Los días más especiales de nuestras vidas" data-en="The most special days of our lives" data-ceb="Ang labing espesyal nga mga adlaw sa among kinabuhi">The most special days of our lives</p>
   </div>
 
   <svg class="floral-bottom" viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -781,7 +748,7 @@
     <circle cx="24" cy="12" r="2.5" fill="#B8943F" opacity="0.5"/>
   </svg>
 
-  <p class="section-body" data-es="Con la bendición de nuestras familias, tenemos el honor de invitarles a compartir el momento en que unimos nuestras vidas en matrimonio." data-en="With the blessing of our families, we have the honour of inviting you to share the moment we unite our lives in marriage." data-ceb="Sa panalangin sa among mga pamilya, may kagalakan naming giimbitahan kamo aron masaksi sa among pagbulag sa kasal.">With the blessing of our families, we have the honour of inviting you to share the moment we unite our lives in marriage.</p>
+  <p class="section-body" data-es="Con la bendición de nuestras familias, tenemos el honor de invitaros a compartir la celebración de la unión de nuestras vidas en matrimonio." data-en="With the blessing of our families, we have the honour of inviting you to share the celebration of the union of our lives in marriage." data-ceb="Uban sa panalangin sa among mga pamilya, dungog namo nga imbitahan kamo aron makigbahin sa selebrasyon sa panaghiusa sa among mga kinabuhi sa kasal.">With the blessing of our families, we have the honour of inviting you to share the celebration of the union of our lives in marriage.</p>
 
   <div class="divider-gold" style="margin-top: 32px;"></div>
 
@@ -790,7 +757,7 @@
 
 <!-- COUNTDOWN -->
 <section class="section countdown-section reveal">
-  <span class="section-label" data-es="Cuenta atrás" data-en="Countdown" data-ceb="Countdown">Countdown</span>
+  <span class="section-label" data-es="Cuenta atrás del banquete" data-en="Banquet Countdown" data-ceb="Countdown sa Kombira">Banquet Countdown</span>
   <h2 class="section-title" data-es="Faltan..." data-en="Only..." data-ceb="Nagpabilin pa...">Only...</h2>
   <div class="countdown-grid">
     <div class="countdown-item">
@@ -816,23 +783,36 @@
   <h2 class="section-title" data-es="Ubicaciones" data-en="Locations" data-ceb="Mga Lokasyon">Locations</h2>
 
   <div class="location-grid">
-    <div class="location-card">
+    <!-- CEREMONIA -->
+    <div class="location-card" style="justify-content:center">
+      <div style="align-self:stretch; margin:-20px -16px 12px; padding:14px 14px 15px; text-align:center; color:var(--text-dark); background:linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);">
+        <span style="display:block; font-family:'Josefin Sans',sans-serif; font-size:8px; font-weight:400; letter-spacing:0.24em; text-transform:uppercase; margin-bottom:6px;"
+              data-es="Boda íntima" data-en="Intimate wedding" data-ceb="Pribadong kasal">Intimate wedding</span>
+        <span style="display:block; font-size:14px; font-style:italic; font-weight:400; line-height:1.3;"
+              data-es="Una ceremonia íntima, reservada únicamente a los invitados que ya han sido avisados"
+              data-en="An intimate ceremony, reserved only for guests who have already been informed"
+              data-ceb="Gamay ug pribado nga seremonya, para lang sa mga bisita nga gipahibalo na daan">An intimate ceremony, reserved only for guests who have already been informed</span>
+      </div>
+
       <div class="location-icon">⟡</div>
       <span class="detail-label" data-es="Ceremonia" data-en="Ceremony" data-ceb="Seremonya">Ceremony</span>
-      <p class="location-name" data-es="Iglesia de Santa María" data-en="Church of Santa María" data-ceb="Simbahan ni Santa María">Iglesia de Santa María</p> <!-- Place -->
-      <p class="location-address">Pl. de la Iglesia, 1<br>28001 Madrid</p> <!-- Place -->
-      <a class="btn-maps" href="https://maps.google.com/?q=Catedral+de+la+Almudena+Madrid" target="_blank" rel="noopener"> <!-- Place -->
+      <p class="location-name" data-es="Ayuntamiento de Ubay" data-en="Ubay Municipal Hall" data-ceb="Munisipyo sa Ubay">Ubay Municipal Hall</p>
+      <p class="location-address">3F3F+VR6</p>
+      <p class="location-address">Ubay, Bohol</p>
+      <a class="btn-maps" href="https://maps.app.goo.gl/jNwYrZNqrrjKymk3A" target="_blank" rel="noopener">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
         <span data-es="Ver en Google Maps" data-en="Open in Google Maps" data-ceb="Tan-awa sa Google Maps">Open in Google Maps</span>
       </a>
     </div>
 
-    <div class="location-card">
+    <!-- BANQUETE -->
+    <div class="location-card" style="justify-content:center">
       <div class="location-icon">◇</div>
       <span class="detail-label" data-es="Banquete" data-en="Reception" data-ceb="Kombira">Reception</span>
-      <p class="location-name" data-es="Masía El Jardín de Piedra" data-en="Masía El Jardín de Piedra" data-ceb="Masía El Jardín de Piedra">Masía El Jardín de Piedra</p> <!-- Place -->
-      <p class="location-address">Ctra. de la Sierra, 45<br>28750 San Agustín</p> <!-- Place -->
-      <a class="btn-maps" href="https://maps.google.com/?q=El+Escorial+Madrid" target="_blank" rel="noopener"> <!-- Place -->
+      <p class="location-name" data-es="Residencia Cuyag" data-en="Cuyag residence" data-ceb="Pinuy-anan sa mga Cuyag">Cuyag residence</p>
+      <p class="location-address" data-es="Distrito 5, Sitio Tuog" data-en="Purok 5, Sitio Tuog" data-ceb="Purok 5, Sitio Tuog">Purok 5, Sitio Tuog</p>
+      <p class="location-address">Villa Teresita, Ubay, Bohol</p>
+      <a class="btn-maps" href="https://maps.app.goo.gl/uYAY2BX8kGxWoBgo9" target="_blank" rel="noopener">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
         <span data-es="Ver en Google Maps" data-en="Open in Google Maps" data-ceb="Tan-awa sa Google Maps">Open in Google Maps</span>
       </a>
@@ -840,81 +820,55 @@
   </div>
 </section>
 
-<!-- DETAILS -->
-<section class="section details-section reveal">
-  <span class="section-label" data-es="Información" data-en="Information" data-ceb="Impormasyon">Information</span>
-  <h2 class="section-title" data-es="Detalles del día" data-en="Day Details" data-ceb="Mga Detalye sa Adlaw">Day Details</h2>
-
-  <div class="detail-card">
-    <span class="detail-icon">⟡</span>
-    <span class="detail-label" data-es="Ceremonia" data-en="Ceremony" data-ceb="Seremonya">Ceremony</span>
-    <p class="detail-main" data-es="Iglesia de Santa María" data-en="Church of Santa María" data-ceb="Simbahan ni Santa María">Iglesia de Santa María</p> <!-- Place -->
-    <p class="detail-sub">Sábado · 15 Noviembre 2025 · 12:00h</p> <!-- Wedding date -->
-  </div>
-
-  <div class="detail-card">
-    <span class="detail-icon">◇</span>
-    <span class="detail-label" data-es="Celebración" data-en="Reception" data-ceb="Selebrasyon">Reception</span>
-    <p class="detail-main" data-es="Masía El Jardín de Piedra" data-en="Masía El Jardín de Piedra" data-ceb="Masía El Jardín de Piedra">Masía El Jardín de Piedra</p> <!-- Place -->
-    <p class="detail-sub" data-es="A 5 min de la iglesia · 14:00h" data-en="5 min from the church · 14:00h" data-ceb="5 minuto gikan sa simbahan · 14:00h">A 5 min de la iglesia · 14:00h</p>
-  </div>
-
-  <div class="detail-card">
-    <span class="detail-icon">◯</span>
-    <span class="detail-label" data-es="Alojamiento" data-en="Accommodation" data-ceb="Akomodasyon">Accommodation</span>
-    <p class="detail-main" data-es="Hotel Palacio del Valle" data-en="Hotel Palacio del Valle" data-ceb="Hotel Palacio del Valle">Hotel Palacio del Valle</p> <!-- Place -->
-    <p class="detail-sub" data-es="Bloque reservado · Código: SOFIA&MARCO" data-en="Reserved block · Code: SOFIA&MARCO" data-ceb="Gireserbahan nga bloke · Kodigo: SOFIA&MARCO">Bloque reservado · Código: SOFIA&MARCO</p>
-  </div>
-</section>
-
-<!-- TIMELINE -->
+<!-- AGENDA -->
 <section class="section timeline-section reveal">
-  <span class="section-label" data-es="El programa" data-en="The Programme" data-ceb="Ang programa">The Programme</span>
-  <h2 class="section-title" data-es="Agenda del día" data-en="Day Schedule" data-ceb="Iskedyul sa Adlaw">Day Schedule</h2>
+  <span class="section-label" data-es="Agenda" data-en="Agenda" data-ceb="Iskedyul">Agenda</span>
+  <h2 class="section-title" data-es="Detalles del evento" data-en="Event Details" data-ceb="Mga Detalye sa Kasaulogan">Event Details</h2>
 
-  <div style="margin-top: 32px;">
-    <div class="timeline-item">
-      <span class="timeline-time">12:00</span>
+  <!-- ============ DÍA 1 · ÍNTIMO (enmarcado) ============ -->
+  <div class="detail-card" style="margin:32px 0 0; padding:26px 20px;">
+    <span class="detail-label" style="display:inline-block; padding:6px 14px; margin-bottom:14px; border-radius:20px; color:var(--text-dark); font-weight:400; background:linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%); box-shadow:0 2px 8px rgba(184,148,63,0.25);" data-es="Primer día · Íntimo" data-en="Day One · Intimate" data-ceb="Unang Adlaw · Pribado">Day One · Intimate</span>    <p class="timeline-text" style="font-size:24px;" data-es="27 de enero de 2027" data-en="January 27th, 2027" data-ceb="Enero 27, 2027">January 27th, 2027</p>
+    <p class="timeline-desc" style="margin-bottom:28px;" data-es="Solo para invitados ya avisados" data-en="For previously informed guests only" data-ceb="Para lang sa mga bisita nga gipahibalo na daan">For previously informed guests only</p>
+
+    <div class="timeline-item" style="gap:16px;">
       <div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div>
-        <p class="timeline-text" data-es="Ceremonia nupcial" data-en="Wedding Ceremony" data-ceb="Seremonya sa Kasal">Wedding Ceremony</p>
-        <p class="timeline-desc" data-es="Iglesia de Santa María" data-en="Church of Santa María" data-ceb="Simbahan ni Santa María">Iglesia de Santa María</p> <!-- Place -->
+        <p class="timeline-text" data-es="Alojamiento" data-en="Accommodation" data-ceb="Akomodasyon">Accommodation</p>
+        <p class="timeline-desc">LAZ Hotel</p>
       </div>
     </div>
 
-    <div class="timeline-item">
-      <span class="timeline-time">13:30</span>
+    <div class="timeline-item" style="gap:16px;">
       <div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
       <div>
-        <p class="timeline-text" data-es="Cóctel de bienvenida" data-en="Welcome Cocktail" data-ceb="Welcome Cocktail">Welcome Cocktail</p>
-        <p class="timeline-desc" data-es="Jardines de la Masía" data-en="Masía Gardens" data-ceb="Tanaman sa Masía">Masía Gardens</p> <!-- Place -->
+        <p class="timeline-text" data-es="Ceremonia" data-en="Ceremony" data-ceb="Seremonya">Ceremony</p>
+        <p class="timeline-desc" data-es="Ayuntamiento de Ubay" data-en="Ubay Municipal Hall" data-ceb="Munisipyo sa Ubay">Ubay Municipal Hall</p>
       </div>
     </div>
 
-    <div class="timeline-item">
-      <span class="timeline-time">15:00</span>
-      <div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
-      <div>
-        <p class="timeline-text" data-es="Banquete nupcial" data-en="Wedding Banquet" data-ceb="Kombira sa Kasal">Wedding Banquet</p>
-        <p class="timeline-desc" data-es="Salón principal" data-en="Main hall" data-ceb="Dakong salas">Salón principal</p> <!-- Place -->
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <span class="timeline-time">19:00</span>
-      <div class="timeline-dot-col"><div class="timeline-dot"></div><div class="timeline-line"></div></div>
-      <div>
-        <p class="timeline-text" data-es="Baile de los novios" data-en="First Dance" data-ceb="Sayaw sa mga Kasal">First Dance</p>
-        <p class="timeline-desc" data-es="Primer vals" data-en="First waltz" data-ceb="Unang vals">First waltz</p>
-      </div>
-    </div>
-
-    <div class="timeline-item">
-      <span class="timeline-time">20:00</span>
+    <div class="timeline-item" style="gap:16px; margin-bottom:0;">
       <div class="timeline-dot-col"><div class="timeline-dot"></div></div>
       <div>
-        <p class="timeline-text" data-es="Fiesta hasta el alba" data-en="Party till dawn" data-ceb="Kasaulogan hangtod sa kabuntagon">Party till dawn</p>
-        <p class="timeline-desc" data-es="Música y baile" data-en="Music and dancing" data-ceb="Musika ug sayaw">Music and dancing</p>
+        <p class="timeline-text" data-es="Comida" data-en="Lunch" data-ceb="Paniudto">Lunch</p>
+        <p class="timeline-desc">Gavene's Restaurant</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider-gold" style="margin:44px auto;"></div>
+
+  <!-- ============ DÍA 2 · TODOS (abierto, sin marco) ============ -->
+  <div class="detail-card" style="margin:32px 0 0; padding:26px 20px;">
+    <span class="detail-label" data-es="Segundo día · Todos los invitados" data-en="Day Two · All guests" data-ceb="Ikaduhang Adlaw · Alang sa tanan">Day Two · All guests</span>
+    <p class="timeline-text" style="font-size:24px;" data-es="28 de enero de 2027" data-en="January 28th, 2027" data-ceb="Enero 28, 2027">January 28th, 2027</p>
+    <p class="timeline-desc" style="margin-bottom:28px;" data-es="Celebración con amigos y familiares" data-en="Celebration with friends and family" data-ceb="Kasaulogan uban sa mga higala ug paryente">Celebration with friends and family</p>
+
+    <div class="timeline-item" style="gap:16px; margin-bottom:0;">
+      <span class="timeline-time" style="min-width:56px;">12:00</span>
+      <div class="timeline-dot-col"><div class="timeline-dot"></div></div>
+      <div>
+        <p class="timeline-text" data-es="Banquete" data-en="Reception" data-ceb="Kombira">Reception</p>
+        <p class="timeline-desc" data-es="Residencia Cuyag" data-en="Cuyag residence" data-ceb="Pinuy-anan sa mga Cuyag">Cuyag residence</p>
       </div>
     </div>
   </div>
@@ -924,19 +878,35 @@
 <section class="section dresscode-section reveal">
   <span class="section-label" data-es="Vestimenta" data-en="Attire" data-ceb="Sinina">Attire</span>
   <h2 class="section-title" data-es="Código de vestimenta" data-en="Dress Code" data-ceb="Dress Code">Dress Code</h2>
-  <p class="section-body" data-es="Formal elegante. Os pedimos que os sumeis a nuestra paleta de colores para crear una fotografía perfecta." data-en="Formal elegant. We kindly ask you to embrace our colour palette to create the perfect photograph." data-ceb="Pormal ug elegante. Gisugo namo kamo sa paggamit sa among mga kolor aron makahimo og maayong litrato.">Formal elegant. We kindly ask you to embrace our colour palette to create the perfect photograph.</p>
+  <p class="section-body" data-es="Formal elegante. Os pedimos que os suméis a nuestra paleta de colores para crear una fotografía perfecta." data-en="Formal elegant. We kindly ask you to embrace our colour palette to create the perfect photograph." data-ceb="Pormal ug elegante. Gihangyo namo kamo nga mogamit sa among mga kolor aron makahimo og perpektong litrato.">Formal elegant. We kindly ask you to embrace our colour palette to create the perfect photograph.</p>
 
   <div class="palette-row">
-    <div class="swatch" style="background: #E8D5C4;"></div>
-    <div class="swatch" style="background: #B8943F;"></div>
-    <div class="swatch" style="background: #8A9B7A;"></div>
-    <div class="swatch" style="background: #C4B5A5;"></div>
-    <div class="swatch" style="background: #2C2416;"></div>
+    <div class="swatch" style="background: #433325;"></div>
+    <div class="swatch" style="background: #B56741;"></div>
+    <div class="swatch" style="background: #BB817D;"></div>
+    <div class="swatch" style="background: #E1CDB0;"></div>
+    <div class="swatch" style="background: #986943;"></div>
+    <div class="swatch" style="background: #6F3824;"></div>
   </div>
 
-  <p class="dresscode-note" data-es="Crema · Dorado · Salvia · Nude · Oscuro" data-en="Cream · Gold · Sage · Nude · Dark" data-ceb="Krema · Bulawan · Salvia · Nude · Itom">Cream · Gold · Sage · Nude · Dark</p>
+  <p class="dresscode-note" data-es="Espresso · Terracota · Rosa palo · Arena · Caramelo · Castaña" data-en="Espresso · Terracotta · Dusty Rose · Sand · Caramel · Chestnut" data-ceb="Espresso · Terracotta · Rosas Palo · Balas · Karamel · Kastanyas">Espresso · Terracotta · Dusty Rose · Sand · Caramel · Chestnut</p>
 
   <p style="font-size:16px; font-style:italic; color:var(--text-light); margin-top:20px;" data-es="Por favor, evitar el blanco y el negro puro." data-en="Please avoid pure white and pure black." data-ceb="Palihog likayi ang puro puti ug puro itom.">Please avoid pure white and pure black.</p>
+</section>
+
+<!-- GIFTS -->
+<section class="section invite-section reveal" style="background: var(--ivory);">
+  <span class="section-label" data-es="Regalos" data-en="Gifts" data-ceb="Mga Regalo">Gifts</span>
+
+  <svg class="ornament" width="48" height="24" viewBox="0 0 48 24">
+    <path d="M0 12 Q12 2 24 12 Q36 22 48 12" stroke="#B8943F" stroke-width="0.8" fill="none"/>
+    <path d="M0 12 Q12 22 24 12 Q36 2 48 12" stroke="#B8943F" stroke-width="0.4" fill="none"/>
+    <circle cx="24" cy="12" r="2.5" fill="#B8943F" opacity="0.5"/>
+  </svg>
+
+  <h2 class="section-title" data-es="Vuestra presencia es nuestro mayor regalo" data-en="Your presence is our greatest gift" data-ceb="Ang inyong presensya mao ang among labing dako nga regalo">Your presence is our greatest gift</h2>
+
+  <p class="section-body" data-es="Agradeceremos cualquier detalle que queráis tener con nosotros, pero vuestra compañía y vuestros buenos deseos son más que suficiente." data-en="We will gratefully welcome any gift, but your company and warm wishes are more than enough." data-ceb="Among pasalamatan ang bisan unsang regalo, apan ang inyong presensya ug maayong mga pangandoy igo na kaayo para kanamo.">We will gratefully welcome any gift, but your company and warm wishes are more than enough.</p>
 </section>
 
 <!-- PHOTO -->
@@ -946,13 +916,7 @@
 
   <div class="photo-frame">
     <div class="photo-frame-inner">
-      <div class="photo-placeholder">
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="24" cy="18" r="8" stroke="#B8943F" stroke-width="1" fill="none" opacity="0.5"/>
-          <path d="M8 40 C8 30 40 30 40 40" stroke="#B8943F" stroke-width="1" fill="none" opacity="0.5"/>
-        </svg>
-        <p class="photo-placeholder-text" data-es="Vuestra foto aquí" data-en="Your photo here" data-ceb="Ang inyong litrato dinhi">Your photo here</p>
-      </div>
+      <img src="media/foto.png" class="photo-placeholder-photo"/>
     </div>
     <div class="frame-corner frame-tl"></div>
     <div class="frame-corner frame-tr"></div>
@@ -960,22 +924,22 @@
     <div class="frame-corner frame-br"></div>
   </div>
 
-  <p class="photo-caption" data-es="Juntos para siempre · 15 · XI · 2026" data-en="Together forever · 15 · XI · 2026" data-ceb="Magkauban sa dayon · 15 · XI · 2026">Together forever · 15 · XI · 2026</p> <!-- Wedding date -->
+  <p class="photo-caption" data-es="Juntos para siempre · 27 · I · 2027" data-en="Together forever · 27 · I · 2027" data-ceb="Magkauban sa dayon · 27 · I · 2027">Together forever · 27 · I · 2027</p> <!-- Wedding date -->
 </section>
 
 <!-- RSVP -->
 <section class="section rsvp-section reveal">
-  <span class="section-label" data-es="Confirmación" data-en="Confirmation" data-ceb="Konfirmasyon">Confirmation</span>
-  <h2 class="section-title" data-es="¿Vendrás?" data-en="Will you join us?" data-ceb="Moanha ka ba?">Will you join us?</h2>
-  <p class="section-body" data-es="Nada nos haría más felices que compartir este día contigo. Confirma tu asistencia antes del 1 de octubre." data-en="Nothing would make us happier than sharing this day with you. Please confirm your attendance before October 1st." data-ceb="Walay makapalipay kanamo kaysa imbitahan ka niini. Palihog konfirma ang imong presensya sa wala pa ang Oktubre 1.">Nothing would make us happier than sharing this day with you. Please confirm your attendance before October 1st.</p>
-  <p class="rsvp-deadline" data-es="Fecha límite: 1 de Octubre de 2026" data-en="Deadline: October 1st, 2026" data-ceb="Deadline: Oktubre 1, 2026">Deadline: October 1st, 2026</p>
-  <a href="mailto:boda@sofia-marco.com" class="btn-rsvp" data-es="Confirmar asistencia" data-en="Confirm Attendance" data-ceb="Konfirma ang Presensya">Confirm Attendance</a>
+  <div style="display:flex; align-items:center; gap:18px; max-width:340px; margin:0 auto;">
+    <div style="flex:1; height:1px; background:linear-gradient(to right, transparent, var(--gold-light));"></div>
+    <img src="media/anillos.png" alt="Wedding rings" style="width:72px; height:auto; display:block;">
+    <div style="flex:1; height:1px; background:linear-gradient(to left, transparent, var(--gold-light));"></div>
+  </div>
 </section>
 
 <!-- FOOTER -->
 <footer class="footer">
   <p class="footer-monogram">A & C</p>
-  <p class="footer-date">15 · XI · 2026</p>   <!-- Wedding date -->
+  <p class="footer-date">27 · I · 2027</p>   <!-- Wedding date -->
 </footer>
 
 <script>
@@ -1016,7 +980,7 @@
 
   // COUNTDOWN
   function updateCountdown() {
-    const target = new Date('2026-09-19T10:45:00');   // Wedding date
+    const target = new Date('2027-01-28T12:00:00+08:00');   // Banquet: 28 Jan, 12:00 noon (Philippine time)
     const now = new Date();
     const diff = target - now;
 
