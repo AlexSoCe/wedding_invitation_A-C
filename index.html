@@ -2,8 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Alex & Claries</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#F9F5EE">
+<meta name="robots" content="noindex, nofollow">
+<title>Alex &amp; Claries</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alex &amp; Claries">
+<meta property="og:description" content="You are invited · 28 January 2027">
+<meta property="og:image" content="https://alexsoce.github.io/wedding_invitation_A-C/media/preview.jpg">
+<meta property="og:url" content="https://alexsoce.github.io/wedding_invitation_A-C/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="media/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
@@ -48,7 +58,6 @@
     --text-mid: #6B5B3E;
     --text-light: #9E8B6F;
     --blush: #E8D5C4;
-    --sage: #8A9B7A;
     --white: #FEFCF8;
   }
 
@@ -76,6 +85,7 @@
     border-radius: 30px;
     padding: 4px;
     gap: 2px;
+    -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
     box-shadow: 0 2px 16px rgba(184,148,63,0.15);
   }
@@ -102,7 +112,6 @@
 
   /* HERO */
   .hero {
-    min-height: 100svh;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -279,8 +288,6 @@
   }
 
   /* DETAILS */
-  .details-section { background: var(--white); }
-
   .detail-card {
     background: var(--ivory);
     border: 1px solid var(--gold-pale);
@@ -299,12 +306,6 @@
     background: linear-gradient(to bottom, transparent, var(--gold), transparent);
   }
 
-  .detail-icon {
-    font-size: 22px;
-    margin-bottom: 10px;
-    display: block;
-  }
-
   .detail-label {
     font-family: 'Josefin Sans', sans-serif;
     font-size: 9px;
@@ -313,23 +314,6 @@
     color: var(--gold);
     margin-bottom: 8px;
     display: block;
-  }
-
-  .detail-main {
-    font-size: 24px;
-    font-style: italic;
-    font-weight: 300;
-    color: var(--text-dark);
-    line-height: 1.2;
-    margin-bottom: 6px;
-  }
-
-  .detail-sub {
-    font-family: 'Josefin Sans', sans-serif;
-    font-size: 12px;
-    font-weight: 200;
-    letter-spacing: 0.08em;
-    color: var(--text-light);
   }
 
   /* TIMELINE */
@@ -426,10 +410,6 @@
     text-align: center;
     padding: 72px 32px 80px;
   }
-
-  .rsvp-section .section-label { color: var(--gold-light); }
-  .rsvp-section .section-title { color: var(--ivory); }
-  .rsvp-section .section-body { color: rgba(249,245,238,0.65); }
 
   /* FOOTER */
   .footer {
@@ -557,20 +537,6 @@
     justify-content: center;
   }
 
-  .photo-placeholder {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    opacity: 0.6;
-  }
-
-  .photo-placeholder-photo {
-    height: 100%;
-    width: auto;
-    opacity: 0.8;
-  }
-
   .frame-corner {
     position: absolute;
     width: 28px;
@@ -676,13 +642,113 @@
     margin: 0 auto 24px;
     opacity: 0.4;
   }
+
+  :root { color-scheme: light; }
+  #intro-overlay { touch-action: none; }
+  .hero { min-height: 100vh; min-height: 100svh; }
+  .lang-btn { padding: 9px 14px; }
+
+  body.intro-active .hero-content > *,
+  body.intro-active .scroll-hint,
+  body.intro-active .scroll-line { animation-play-state: paused; }
+
+  .photo-placeholder-photo { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.8; }
+
+  .location-address, .timeline-desc { color: var(--text-mid); font-weight: 300; }
+
+  @media (max-width: 360px) {
+    .countdown-grid { gap: 10px; }
+    .countdown-num { min-width: 52px; font-size: 38px; }
+  }
+
+  .tap-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  pointer-events: none;
+  opacity: 0;
+  animation: fadeIn 0.8s ease 1.2s forwards;
+}
+
+.tap-stage {
+  position: relative;
+  width: 96px;              /* tamaño de la mano */
+  --tip-x: 41.5%;             /* posición horizontal de la yema del dedo */
+  --tip-y: 19%;             /* posición vertical de la yema del dedo */
+}
+
+.tap-hand {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));
+  transform-origin: var(--tip-x) var(--tip-y);
+  animation: tapMove 1.8s ease-in-out infinite;
+}
+
+.tap-ripple {
+  position: absolute;
+  left: var(--tip-x);
+  top: var(--tip-y);
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(0,0,0,0.35);
+  opacity: 0;
+  animation: tapRipple 1.8s ease-out infinite;
+}
+
+.tap-text {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #B58F64;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.6);
+}
+
+@keyframes tapMove {
+  0%, 100% { transform: translateY(12px) scale(1); }
+  30%, 45% { transform: translateY(0) scale(0.92); }
+  70%      { transform: translateY(12px) scale(1); }
+}
+
+@keyframes tapRipple {
+  0%, 30% { transform: scale(0.4); opacity: 0; }
+  36%     { opacity: 0.95; }
+  100%    { transform: scale(4.5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tap-hand { animation: none; }
+  .tap-ripple { display: none; }
+}
+
+  .countdown-lbl, .photo-caption, .dresscode-note { color: var(--text-mid); }
+  .countdown-lbl, .photo-caption { font-size: 10px; }
+  .dresscode-note { font-weight: 300; }
+
 </style>
 </head>
-<body>
+<body class="intro-active">
 
 <!-- LETTER ANIMATION -->
 <div id="intro-overlay">
-  <video id="intro-video" src="media/carta.mp4" playsinline webkit-playsinline muted preload="auto"></video>
+  <video id="intro-video" src="media/carta.mp4" poster="media/carta-poster.jpg" playsinline webkit-playsinline muted preload="auto"></video>
+  <div id="tap-hint" class="tap-hint">
+    <div class="tap-stage">
+      <span class="tap-ripple"></span>
+      <img class="tap-hand" src="media/tap.png" alt="">
+    </div>
+    <span class="tap-text">Tap · Toca · I-tap</span>
+  </div>
 </div>
 
 <!-- LANGUAGE TOGGLE -->
@@ -714,7 +780,7 @@
   </svg>
 
   <div class="hero-content">
-    <p class="eyebrow" data-es="Los invitan a celebrar" data-en="You are invited to celebrate" data-ceb="Giimbitahan kamo sa pagsaulog">You are invited to celebrate</p>
+    <p class="eyebrow" data-es="Estáis invitados a celebrar" data-en="You are invited to celebrate" data-ceb="Giimbitahan kamo sa pagsaulog">You are invited to celebrate</p>
     <h1 class="names">
       Alex
       <span class="ampersand">&amp;</span>
@@ -733,7 +799,7 @@
   </svg>
 
   <div class="scroll-hint">
-    <span data-es="desplazar" data-en="scroll" data-ceb="i-scroll">scroll</span>
+    <span data-es="desliza" data-en="scroll" data-ceb="i-scroll">scroll</span>
     <div class="scroll-line"></div>
   </div>
 </section>
@@ -787,11 +853,11 @@
     <div class="location-card" style="justify-content:center">
       <div style="align-self:stretch; margin:-20px -16px 12px; padding:14px 14px 15px; text-align:center; color:var(--text-dark); background:linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);">
         <span style="display:block; font-family:'Josefin Sans',sans-serif; font-size:8px; font-weight:400; letter-spacing:0.24em; text-transform:uppercase; margin-bottom:6px;"
-              data-es="Boda íntima" data-en="Intimate wedding" data-ceb="Pribadong kasal">Intimate wedding</span>
+              data-es="Boda íntima" data-en="Intimate wedding" data-ceb="Pribado nga kasal">Intimate wedding</span>
         <span style="display:block; font-size:14px; font-style:italic; font-weight:400; line-height:1.3;"
-              data-es="Una ceremonia íntima, reservada únicamente a los invitados que ya han sido avisados"
-              data-en="An intimate ceremony, reserved only for guests who have already been informed"
-              data-ceb="Gamay ug pribado nga seremonya, para lang sa mga bisita nga gipahibalo na daan">An intimate ceremony, reserved only for guests who have already been informed</span>
+              data-es="Solo para invitados ya avisados"
+              data-en="Only for guests already informed"
+              data-ceb="Para lang sa mga bisita nga gipahibalo na daan">Only for guests already informed</span>
       </div>
 
       <div class="location-icon">⟡</div>
@@ -801,7 +867,7 @@
       <p class="location-address">Ubay, Bohol</p>
       <a class="btn-maps" href="https://maps.app.goo.gl/jNwYrZNqrrjKymk3A" target="_blank" rel="noopener">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-        <span data-es="Ver en Google Maps" data-en="Open in Google Maps" data-ceb="Tan-awa sa Google Maps">Open in Google Maps</span>
+        <span data-es="Ver mapa" data-en="View map" data-ceb="Tan-awa ang mapa">View map</span>
       </a>
     </div>
 
@@ -814,7 +880,7 @@
       <p class="location-address">Villa Teresita, Ubay, Bohol</p>
       <a class="btn-maps" href="https://maps.app.goo.gl/uYAY2BX8kGxWoBgo9" target="_blank" rel="noopener">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-        <span data-es="Ver en Google Maps" data-en="Open in Google Maps" data-ceb="Tan-awa sa Google Maps">Open in Google Maps</span>
+        <span data-es="Ver mapa" data-en="View map" data-ceb="Tan-awa ang mapa">View map</span>
       </a>
     </div>
   </div>
@@ -857,7 +923,7 @@
 
   <div class="divider-gold" style="margin:44px auto;"></div>
 
-  <!-- ============ DÍA 2 · TODOS (abierto, sin marco) ============ -->
+  <!-- ============ DÍA 2 · TODOS ============ -->
   <div class="detail-card" style="margin:32px 0 0; padding:26px 20px;">
     <span class="detail-label" data-es="Segundo día · Todos los invitados" data-en="Day Two · All guests" data-ceb="Ikaduhang Adlaw · Alang sa tanan">Day Two · All guests</span>
     <p class="timeline-text" style="font-size:24px;" data-es="28 de enero de 2027" data-en="January 28th, 2027" data-ceb="Enero 28, 2027">January 28th, 2027</p>
@@ -878,7 +944,7 @@
 <section class="section dresscode-section reveal">
   <span class="section-label" data-es="Vestimenta" data-en="Attire" data-ceb="Sinina">Attire</span>
   <h2 class="section-title" data-es="Código de vestimenta" data-en="Dress Code" data-ceb="Dress Code">Dress Code</h2>
-  <p class="section-body" data-es="Formal elegante. Os pedimos que os suméis a nuestra paleta de colores para crear una fotografía perfecta." data-en="Formal elegant. We kindly ask you to embrace our colour palette to create the perfect photograph." data-ceb="Pormal ug elegante. Gihangyo namo kamo nga mogamit sa among mga kolor aron makahimo og perpektong litrato.">Formal elegant. We kindly ask you to embrace our colour palette to create the perfect photograph.</p>
+  <p class="section-body" data-es="Formal y elegante. Os pedimos que os suméis a nuestra paleta de colores para crear una fotografía perfecta." data-en="Formal and elegant. We kindly ask you to embrace our colour palette to create the perfect photograph." data-ceb="Pormal ug elegante. Gihangyo namo kamo nga mogamit sa among mga kolor aron makahimo og perpektong litrato.">Formal and elegant. We kindly ask you to embrace our colour palette to create the perfect photograph.</p>
 
   <div class="palette-row">
     <div class="swatch" style="background: #433325;"></div>
@@ -889,9 +955,9 @@
     <div class="swatch" style="background: #6F3824;"></div>
   </div>
 
-  <p class="dresscode-note" data-es="Espresso · Terracota · Rosa palo · Arena · Caramelo · Castaña" data-en="Espresso · Terracotta · Dusty Rose · Sand · Caramel · Chestnut" data-ceb="Espresso · Terracotta · Rosas Palo · Balas · Karamel · Kastanyas">Espresso · Terracotta · Dusty Rose · Sand · Caramel · Chestnut</p>
+  <p class="dresscode-note" data-es="Espresso · Terracota · Rosa palo · Arena · Caramelo · Castaño" data-en="Espresso · Terracotta · Dusty Rose · Sand · Caramel · Chestnut" data-ceb="Espresso · Terracotta · Rosas Palo · Balas · Karamel · Kastanyas">Espresso · Terracotta · Dusty Rose · Sand · Caramel · Chestnut</p>
 
-  <p style="font-size:16px; font-style:italic; color:var(--text-light); margin-top:20px;" data-es="Por favor, evitar el blanco y el negro puro." data-en="Please avoid pure white and pure black." data-ceb="Palihog likayi ang puro puti ug puro itom.">Please avoid pure white and pure black.</p>
+  <p style="font-size:16px; font-style:italic; color:var(--text-light); margin-top:20px;" data-es="Por favor, evitad el blanco y el negro puro." data-en="Please avoid pure white and pure black." data-ceb="Palihog likayi ang puro puti ug puro itom.">Please avoid pure white and pure black.</p>
 </section>
 
 <!-- GIFTS -->
@@ -906,17 +972,17 @@
 
   <h2 class="section-title" data-es="Vuestra presencia es nuestro mayor regalo" data-en="Your presence is our greatest gift" data-ceb="Ang inyong presensya mao ang among labing dako nga regalo">Your presence is our greatest gift</h2>
 
-  <p class="section-body" data-es="Agradeceremos cualquier detalle que queráis tener con nosotros, pero vuestra compañía y vuestros buenos deseos son más que suficiente." data-en="We will gratefully welcome any gift, but your company and warm wishes are more than enough." data-ceb="Among pasalamatan ang bisan unsang regalo, apan ang inyong presensya ug maayong mga pangandoy igo na kaayo para kanamo.">We will gratefully welcome any gift, but your company and warm wishes are more than enough.</p>
+  <p class="section-body" data-es="Agradeceremos cualquier detalle que queráis tener con nosotros, pero vuestra compañía y vuestros buenos deseos son más que suficientes." data-en="We will gratefully welcome any gift, but your company and warm wishes are more than enough." data-ceb="Among pasalamatan ang bisan unsang regalo, apan ang inyong presensya ug maayong mga pangandoy igo na kaayo para kanamo.">We will gratefully welcome any gift, but your company and warm wishes are more than enough.</p>
 </section>
 
 <!-- PHOTO -->
 <section class="section photo-section reveal">
   <span class="section-label" data-es="Nosotros" data-en="Us" data-ceb="Kami">Us</span>
-  <h2 class="section-title" data-es="Alex & Claries" data-en="Alex & Claries" data-ceb="Alex & Claries">Alex & Claries</h2>
+  <h2 class="section-title" data-es="Alex &amp; Claries" data-en="Alex &amp; Claries" data-ceb="Alex &amp; Claries">Alex &amp; Claries</h2>
 
   <div class="photo-frame">
     <div class="photo-frame-inner">
-      <img src="media/foto.png" class="photo-placeholder-photo"/>
+      <img src="media/foto.jpg" alt="Alex &amp; Claries" class="photo-placeholder-photo" loading="lazy">
     </div>
     <div class="frame-corner frame-tl"></div>
     <div class="frame-corner frame-tr"></div>
@@ -924,7 +990,7 @@
     <div class="frame-corner frame-br"></div>
   </div>
 
-  <p class="photo-caption" data-es="Juntos para siempre · 27 · I · 2027" data-en="Together forever · 27 · I · 2027" data-ceb="Magkauban sa dayon · 27 · I · 2027">Together forever · 27 · I · 2027</p> <!-- Wedding date -->
+  <p class="photo-caption" data-es="Juntos para siempre · 28 · I · 2027" data-en="Together forever · 28 · I · 2027" data-ceb="Magkauban sa dayon · 28 · I · 2027">Together forever · 28 · I · 2027</p>
 </section>
 
 <!-- RSVP -->
@@ -938,28 +1004,36 @@
 
 <!-- FOOTER -->
 <footer class="footer">
-  <p class="footer-monogram">A & C</p>
-  <p class="footer-date">27 · I · 2027</p>   <!-- Wedding date -->
+  <p class="footer-monogram">A &amp; C</p>
+  <p class="footer-date">27 · I · 2027</p>
 </footer>
 
 <script>
   // INTRO LETTER
   const overlay = document.getElementById('intro-overlay');
   const introVideo = document.getElementById('intro-video');
+  document.body.style.overflow = 'hidden';
 
-  // Clicking on it plays the video
+  function closeIntro() {
+    document.body.style.overflow = '';
+    document.body.classList.remove('intro-active');
+    overlay.remove();
+  }
+
+  // First tap: remove the hint and play the video
   overlay.addEventListener('click', () => {
-    introVideo.play();
-  });
+    const hint = document.getElementById('tap-hint');
+    if (hint) hint.remove();
+    introVideo.play().catch(closeIntro);
+  }, { once: true });
+
+  introVideo.addEventListener('error', closeIntro);
 
   // When the video ends, fade out the overlay
   introVideo.addEventListener('ended', () => {
     overlay.classList.add('fade-out');
-    overlay.addEventListener('animationend', () => {
-      overlay.remove();
-    }, { once: true });
+    overlay.addEventListener('animationend', closeIntro, { once: true });
   });
-
 
   let currentLang = 'en';
 
@@ -976,7 +1050,18 @@
     });
 
     document.documentElement.lang = lang === 'en' ? 'en' : lang === 'es' ? 'es' : 'ceb';
+
+    try { localStorage.setItem('lang', lang); } catch (e) {}
   }
+
+  // LANGUAGE
+  let startLang = 'en';
+  try {
+    const saved = localStorage.getItem('lang');
+    if (saved) startLang = saved;
+    else if ((navigator.language || '').toLowerCase().startsWith('es')) startLang = 'es';
+  } catch (e) {}
+  if (startLang !== 'en') setLang(startLang);
 
   // COUNTDOWN
   function updateCountdown() {
